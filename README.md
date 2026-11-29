@@ -1,24 +1,36 @@
 # tower-mode
 
-`tower` is a worktree coordinator skill for coding agents. One coordinator
-plans the work, hands each worker a disjoint set of files in its own git
-worktree, then integrates the results and verifies them. Its sub-skill `swarm`
-covers large batches of independent, same-shaped tasks sent out in one wave.
+`tower` is a port of two features of
+**[Kimi Code CLI](https://github.com/MoonshotAI/kimi-code)** by Moonshot AI:
+its experimental Tower mode and its Swarm feature, meshed into one skill
+bundle. It was adapted from the Kimi Code CLI substrate to run on the
+[OMP](https://github.com/can1357/oh-my-pi) substrate, and it is compatible with
+the [Godspeed directive](https://github.com/VeigaPunk/godspeed-directive).
+
+One coordinator plans the work, hands each worker a disjoint set of files in
+its own git worktree, then integrates the results and verifies them. The
+sub-skill `swarm` covers large batches of independent, same-shaped tasks sent
+out in one wave.
 
 This repo shares the bundle exactly as the author runs it: two Markdown files,
 `tower/SKILL.md` and `tower/swarm/SKILL.md`, plus a small installer.
 
-## Credit and origin
+## Provenance and credit
 
-Tower and Swarm are ported from **Kimi Code CLI** by Moonshot AI:
-<https://github.com/MoonshotAI/kimi-code> (MIT). The ideas come from Kimi's
-[Tower mode](https://github.com/MoonshotAI/kimi-code/blob/main/docs/en/guides/tower.md)
-and its `AgentSwarm` tool and `/swarm` mode.
+All credit for the original design goes to **Kimi Code CLI** by Moonshot AI:
+<https://github.com/MoonshotAI/kimi-code> (MIT). This bundle meshes two of its
+features:
 
-In Kimi these are built-in runtime features: Kimi creates the mission branches
-and worktrees, runs the workers and reviewers, gates merges and keeps state in
-`.tower/`. Here they are a plain skill, so any CLI that loads skills can read
-them. No Kimi source code is included. See [NOTICE](NOTICE).
+- **Tower** (experimental in Kimi Code CLI): one coordinator, one branch and
+  git worktree per mission, workers in parallel. See Kimi's
+  [Tower guide](https://github.com/MoonshotAI/kimi-code/blob/main/docs/en/guides/tower.md).
+- **Swarm**: the `AgentSwarm` tool and `/swarm` mode, which launch many
+  subagents from one item template.
+
+In Kimi Code CLI these are built-in runtime features: Kimi creates the mission
+branches and worktrees, runs the workers and reviewers, gates merges and keeps
+state in `.tower/`. This port restates both as a plain skill and rewires every
+step onto OMP. No Kimi source code is included. See [NOTICE](NOTICE).
 
 ## Wired for OMP
 
