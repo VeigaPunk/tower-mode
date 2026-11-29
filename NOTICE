@@ -1,0 +1,17 @@
+tower-mode
+Copyright (c) 2026 VeigaPunk. Licensed under the MIT License (see LICENSE).
+
+Origin and credit
+
+The Tower and Swarm designs in this skill bundle come from Kimi Code CLI by
+Moonshot AI: its Tower multi-agent collaboration mode and its AgentSwarm tool
+and swarm mode.
+
+  Kimi Code CLI
+  https://github.com/MoonshotAI/kimi-code
+  MIT License, Copyright (c) 2026 Moonshot AI
+
+In Kimi Code CLI these are built-in runtime features. This repository restates
+the workflow as a plain skill, written for the OMP coding agent
+(https://github.com/can1357/oh-my-pi). It contains no source code from Kimi
+Code CLI.
