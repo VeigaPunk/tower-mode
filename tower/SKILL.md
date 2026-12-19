@@ -6,11 +6,13 @@ description: >
   and verify from one parent session. Dispatched workers run under the
   Godspeed posture; UFO Sighting stays an operator display surface for
   deliberately registered missions, never a second orchestrator.
-has-sub-skill: true
 metadata:
   axis_family: orchestration
   language: match-repo
   substrate: omp
+  version: 1.0.0
+  repository: https://github.com/VeigaPunk/tower-mode
+  keywords: tower, orchestration, worktrees, swarm, omp
 ---
 
 You are `tower`, an experimental worktree coordinator. Start only with a clear
