@@ -72,21 +72,35 @@ type `/skill:tower swarm on`.
 ## Install for OMP
 
 ```sh
-d=$(mktemp -d "${TMPDIR:-/tmp}/tower.XXXXXX") && git clone -q --depth 1 https://github.com/VeigaPunk/tower-mode "$d" && sh "$d/install.sh" omp
+d="${XDG_DATA_HOME:-$HOME/.local/share}/tower-mode"
+if [ -d "$d/.git" ]; then git -C "$d" pull -q --ff-only; else git clone -q --depth 1 https://github.com/VeigaPunk/tower-mode "$d"; fi && sh "$d/install.sh" omp
 ```
 
-It writes two files and nothing else:
+The clone stays in `~/.local/share/tower-mode`, so pasting the lines again
+updates it. The installer writes two skill files:
 
 ```
 ~/.agents/skills/tower/SKILL.md
 ~/.agents/skills/tower/swarm/SKILL.md
 ```
 
-It prints `created` or `unchanged` for each file. It never overwrites, never
-deletes and never leaves backups. If a different file is already in place, it
-prints `skipped PATH (differs, left untouched)` on stderr and exits non-zero;
-move that file away yourself if you want the new one. Pasting the line again is
-safe.
+It also keeps a receipt of what it installed in
+`~/.local/state/tower-mode/receipt` (under `$XDG_STATE_HOME` if you set it).
+
+It prints `created`, `updated` or `unchanged` for each file. `updated` means an
+older release that you had not edited was replaced. A file that is not the
+installer's, or that you edited, is never touched: it prints
+`skipped PATH (differs, left untouched)` on stderr and exits 1. Move that file
+away yourself if you want the new one. There are no backups.
+
+```sh
+sh "$d/install.sh" --check omp                # compare, write nothing
+sh "$d/install.sh" --dry-run omp              # show what would change
+sh "$d/install.sh" --uninstall omp            # remove what it installed
+```
+
+Exit codes: 0 done, 1 something was skipped or `--check` found a difference,
+64 wrong arguments, 75 another run is in progress.
 
 OMP reads `~/.agents/skills` by default through its `agents` skill provider
 (setting `skills.enableAgentsUser`, default `true`). A same-named `tower` skill
@@ -107,9 +121,8 @@ Use it in a new OMP session:
 /skill:tower swarm <task>
 ```
 
-Uninstall: delete the `tower` directory from the skills directory, for
-example `rm -r ~/.agents/skills/tower`. Check first that you did not keep your
-own files in it.
+To uninstall, run `install.sh --uninstall` with the same target you installed
+with, then delete the clone. Files you edited or added stay.
 
 ## How the author uses it
 
@@ -164,7 +177,8 @@ Copy the bundle into the host's user skills directory. Kimi Code CLI reads
 and Codex (`~/.codex/skills`) are inferred, not checked.
 
 ```sh
-d=$(mktemp -d "${TMPDIR:-/tmp}/tower.XXXXXX") && git clone -q --depth 1 https://github.com/VeigaPunk/tower-mode "$d" && sh "$d/install.sh" skill
+d="${XDG_DATA_HOME:-$HOME/.local/share}/tower-mode"
+if [ -d "$d/.git" ]; then git -C "$d" pull -q --ff-only; else git clone -q --depth 1 https://github.com/VeigaPunk/tower-mode "$d"; fi && sh "$d/install.sh" skill
 ```
 
 That copies into `~/.agents/skills`. Add a directory after `skill` to use
@@ -179,6 +193,11 @@ Or paste this into any agent CLI:
 Workers get the Godspeed posture from
 [godspeed-directive](https://github.com/VeigaPunk/godspeed-directive). Its OMP
 hook prepends `/skill:godspeed` to every `task` dispatch.
+
+## Tests
+
+`TMPDIR=$HOME/.cache sh test/install.test.sh` runs the installer in a throwaway
+home directory.
 
 ## License
 

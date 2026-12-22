@@ -9,6 +9,9 @@ metadata:
   axis_family: orchestration
   language: match-repo
   substrate: omp
+  version: 1.0.0
+  repository: https://github.com/VeigaPunk/tower-mode
+  keywords: swarm, tower, orchestration, parallel, omp
 ---
 
 # `swarm` — OMP session mode and task waves
@@ -132,11 +135,12 @@ lanes.
 ## Godspeed posture
 
 Every fresh spawn lane carries `/skill:godspeed` as its leading line: the wave
-renderer injects it, and — in any session rooted where the hook is installed —
-the OMP `task` hook (`.omp/hooks/pre/ufo-godspeed-inject.js`) enforces it for
-every `task` dispatch, batched or flat, idempotently. The hook is
-project-scoped (`<cwd>/.omp/hooks/pre/`), so dispatching from a repo without it
-leaves the renderer as the only guarantee, and eval-kernel `agent()`/
+renderer injects it, and — in any session where the hook is installed — the OMP
+`task` hook enforces it for every `task` dispatch, batched or flat,
+idempotently. The user-level hook
+(`~/.omp/agent/hooks/pre/godspeed-always-on.js`) covers every session; the
+project-level one (`<cwd>/.omp/hooks/pre/ufo-godspeed-inject.js`) covers only
+its repo. With neither, the renderer is the only guarantee, and eval-kernel `agent()`/
 `workpool()` spawns bypass the `task` tool entirely and must prepend the
 invocation themselves. Resume `hub send` entries never carry
 it — a resume continues an existing session, and a stacked invocation would

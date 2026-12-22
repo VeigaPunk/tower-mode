@@ -66,7 +66,8 @@ recursively discover skills, so that read is explicit and required.
 
 Every freshly spawned worker runs under Godspeed, and the invocation is
 injected rather than assumed: the OMP `task` hook
-(`.omp/hooks/pre/ufo-godspeed-inject.js`) prepends the leading
+(user-level `~/.omp/agent/hooks/pre/godspeed-always-on.js`, or project-level
+`.omp/hooks/pre/ufo-godspeed-inject.js`) prepends the leading
 `/skill:godspeed` line to each dispatch — flat `{task}` and batched
 `{context, tasks[]}` shapes alike — and the fleet renderer prepends it to a
 launched mission prompt. A resume or `hub send` never re-carries it, because it
