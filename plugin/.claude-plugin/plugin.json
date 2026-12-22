@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "tower-mode",
+  "displayName": "Tower Mode",
+  "version": "1.0.0",
+  "description": "One coordinator splits a goal into disjoint assignments, gives each writer its own Git worktree, then integrates and verifies. Includes swarm, for waves of independent, same-shaped tasks.",
+  "author": {
+    "name": "VeigaPunk",
+    "url": "https://github.com/VeigaPunk"
+  },
+  "homepage": "https://github.com/VeigaPunk/tower-mode",
+  "repository": "https://github.com/VeigaPunk/tower-mode",
+  "license": "MIT",
+  "keywords": [
+    "orchestration",
+    "worktrees",
+    "subagents",
+    "parallel",
+    "swarm"
+  ],
+  "documentationUrl": "https://github.com/VeigaPunk/tower-mode#readme",
+  "supportUrl": "https://github.com/VeigaPunk/tower-mode/issues"
+}
