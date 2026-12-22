@@ -15,6 +15,19 @@ out in one wave.
 This repo shares the bundle exactly as the author runs it: two Markdown files,
 `tower/SKILL.md` and `tower/swarm/SKILL.md`, plus a small installer.
 
+## Claude Code
+
+Claude Code has its own edition in [`plugin/`](plugin/), written for its subagents and plain
+`git worktree`, with none of the OMP or UFO parts:
+
+```
+/plugin marketplace add VeigaPunk/ds4cc-marketplace
+/plugin install tower-mode@ds4cc
+```
+
+Then use `/tower-mode:tower <goal>` or `/tower-mode:swarm <task>`. The rest of this page is about
+the OMP bundle in `tower/`.
+
 ## Provenance and credit
 
 All credit for the original design goes to **Kimi Code CLI** by Moonshot AI:
@@ -173,8 +186,8 @@ A host needs:
 - Some way to choose worker models.
 
 Copy the bundle into the host's user skills directory. Kimi Code CLI reads
-`~/.agents/skills` and `~/.kimi-code/skills`. Claude Code (`~/.claude/skills`)
-and Codex (`~/.codex/skills`) are inferred, not checked.
+`~/.agents/skills` and `~/.kimi-code/skills`. Codex (`~/.codex/skills`) is
+inferred, not checked. For Claude Code, use the [plugin](#claude-code).
 
 ```sh
 d="${XDG_DATA_HOME:-$HOME/.local/share}/tower-mode"
